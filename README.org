@@ -1,0 +1,33 @@
+* 在neovim中运行的细胞自动机
+:properties:
+:id: 4fe5e9dcb61f7a791ce1b7f445505a1e
+:date: 2026-02-12 00:30:30 周四
+:end:
+
+如题，一个小项目，这里我们用vibe coding的方式快速开发一下即可
+
+在 Neovim 中使用 Lua 编写一个基于 Floating Window（浮窗） 的细胞自动机（如康威生命游戏）是一个非常棒的项目。它能让你深入理解 Neovim 的 api 缓冲区操作和定时器机制。
+
+项目结构：
+
+#+name: 727b99d18079af062c0624900b45f642
+#+begin_example
+cellular.nvim/
+├── lua/
+│   └── cellular/
+│       ├── init.lua      # 插件入口，定义用户命令
+│       ├── game.lua      # 核心逻辑：细胞自动机算法、状态更新
+│       └── window.lua    # UI 逻辑：创建浮窗、渲染缓冲区
+├── plugin/
+│   └── cellular.lua      # 自动加载脚本（可选）
+└── README.md
+#+end_example
+
+cellular.lua并不是必需的，临时加载一下看看效果的话，可以在neovim中执行：
+
+#+name: d802cb7e3c4b18e30a1446dcda4149ca
+#+begin_src vimscript
+  :set rtp+=~/projects/cellular.nvim
+  :lua require('cellular').setup()
+  :CellularStart
+#+end_src
