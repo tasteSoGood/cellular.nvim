@@ -86,7 +86,7 @@ function M.encode_braille(block)
         end
     end
     -- 0x2800 是盲文空白符的起始地址
-    return utf8.char(0x2800 + code)
+    return vim.fn.nr2char(0x2800 + code)
 end
 
 return M

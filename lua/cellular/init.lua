@@ -11,10 +11,26 @@ local current_win = nil
 -- 将二维数组渲染为字符串数组
 local function render_to_lines(grid)
     local lines = {}
-    for _, row in ipairs(grid) do
+    local height = #grid
+    local width = #grid[1]
+
+    -- 步长：行跳 4，列跳 2
+    for r = 1, height, 4 do
         local line = ""
-        for _, cell in ipairs(row) do
-            line = line .. (cell == 1 and "██" or "  ")
+        for c = 1, width, 2 do
+            -- 提取 4x2 小块
+            local block = { {0,0}, {0,0}, {0,0}, {0,0} }
+            for br = 1, 4 do
+                for bc = 1, 2 do
+                    local target_r = r + br - 1
+                    local target_c = c + bc - 1
+                    -- 确保行和列都存在
+                    if grid[target_r] and grid[target_r][target_c] then
+                        block[br][bc] = grid[target_r][target_c]
+                    end
+                end
+            end
+            line = line .. game.encode_braille(block)
         end
         table.insert(lines, line)
     end
@@ -41,10 +57,12 @@ function M.start(opts)
     local ui = vim.api.nvim_list_uis()[1]
     local width = opts.width or math.floor(ui.width * 0.618)
     local height = opts.height or math.floor(ui.height * 0.618)
-    local speed = opts.speed or 100
+    local speed = opts.speed or 50
 
     -- 初始化数据和窗口
-    local grid = game.init_grid(width, height)
+    local grid_h = height * 4
+    local grid_w = width * 2
+    local grid = game.init_grid(grid_w, grid_h)
     current_buf, current_win = window.create_window(width, height)
 
     -- 2. 设置缓冲区选项（防止意外编辑）
